@@ -13,7 +13,8 @@
 <body>
 
     <header>
-        <h1 id="top">Уравнения. Задание 9, 20. ОГЭ</h1>
+        <p id="top"></p>
+        <h1>Уравнения. Задание 9, 20. ОГЭ</h1>
         <label for="language">Язык</label>
         <select name="language" id="language" onchange="if (this.value) location.href = this.value">
             <option value="../ru/index.html" selected>Русский</option>
@@ -22,7 +23,7 @@
     </header>
 
     <main>
-        <details>
+        <details open>
             <summary class="equation-choice">Линейное уравнение </summary>
             <details open>
                 <summary class="study-choice">Теория</summary>
@@ -30,7 +31,12 @@
                     <h2>Формула:</h2>
                     <h4>kx + m = 0</h4>
                     <p>k ≠ 0</p>
-                    <p>x = -m / k</p>
+                    <p><strong> x = 
+                        <span class="fraction">
+                            <span class="numerator">-m</span>
+                            <span class="denominador">k</span>
+                        </span>
+                    </strong></p>
                 </div>
 
                 <div class="solver-numinput">
@@ -49,9 +55,14 @@
                         <h3>Результат:</h3>
                     </div>
                     <div class="solver-solution">
-                        <p id="solutionLinear1"></p>
-                        <p id="solutionLinear2"></p>
-                        <p id="solutionLinear3"></p>
+                        <p id="solver-solutionLinear1">
+                            <span id="solver-labelLinear1"></span>
+                            <span class="fraction">
+                                <span class="numerator" id="solver-numeratorLinear1"></span>
+                                <span class="denominador" id="solver-denominadorLinear1"></span>
+                            </span>
+                        </p>
+                        <p id="solver-solutionLinear2"></p>
                     </div>
                     <h3 id="xLinear"></h3>
                     <h1 id="errorLinear" style='text-align: center;'></h1>
@@ -62,13 +73,14 @@
             <details>
                 <summary class="study-choice">Практика</summary>
                 <div class="taskText">
-                    
                     <h3>Задание: Найти корень. Ответ сократить до сотых.</h3>
                     <p id="taskLinear"></p>
+                    <p>Примеры ответов: 64.7, 9.8, 5</p>
                 </div>
                 <div class="taskInput">
                     <h3>Ответ: </h3>
                     <input type="text" id="taskInputLinear">
+                    <p id="errorInputTaskLinear"></p>
                     <br>
                     <br>
                     <button onclick="newTaskLinear()">След.</button>
@@ -78,7 +90,7 @@
 
         </details>
 
-        <details>
+        <details open>
             <summary class="equation-choice">Квадратное уравнение </summary>
 
             <details open>
@@ -88,8 +100,22 @@
                     <h2>Формула: Дискриминант</h2>
                     <h4>ax² + bx + c = 0 при a ≠ 0</h4>
                     <p>D = b² - 4ac</p>
-                    <p><strong>x₁ = (-b+√D) / (2a)</strong></p>
-                    <p><strong>x₁ = (-b-√D) / (2a)</strong></p>
+
+                    <p><strong>
+                        x₁ = 
+                        <span class="fraction">
+                            <span class="numerator">-b + √D</span>
+                            <span class="demominator">2a</span>
+                        </span>
+                    </strong></p>
+
+                    <p><strong>
+                        x₁ = 
+                        <span class="fraction">
+                            <span class="numerator">-b - √D</span>
+                            <span class="demominator">2a</span>
+                        </span>
+                    </strong></p>
                 </div>
 
                 <div class="solver-numinput">
@@ -114,7 +140,20 @@
                     
                     <div class="solver-solution">
                         <p id="solutionQuadratic1"></p>
+                            <span id="solutionQuadratic1_label"></span>
+                            <span class="fraction">
+                                <span class="numerator" id="solutionQuadratic1_1"></span>
+                                <span class="demominator" id="solutionQuadratic1_2"></span>
+                            </span>
+                        </p>
                         <p id="solutionQuadratic2"></p>
+                            <span id="solutionQuadratic2_label"></span>
+                            <span class="fraction">
+                                <span class="numerator" id="solutionQuadratic2_1"></span>
+                                <span class="demominator" id="solutionQuadratic2_2"></span>
+                            </span>
+                        </p>
+
                     </div>
                     
                     <h3 id="x1Quadratic"></h3>
@@ -132,6 +171,7 @@
                     <h3>Задание:</h3>
                     <p id="taskQuadratic1"></p>
                     <p id="taskQuadratic2"></p>
+                    <p>Примеры ответов: 42.53, 2.5, 1</p>
                 </div>
                 <div class="taskInput">
                     <h3>Ответ: </h3>
@@ -144,22 +184,7 @@
             </details>
         </details>
 
-        <!-- <details>
-            <summary class="equation-choice">Кубическое уравнение (ax³ + bx² + cx + d = 0) </summary>
-
-            <details open>
-                <summary class="study-choice">Теория</summary>
-
-                <div class="solver-formula">
-                    <h2>Формула Кардано</h2>
-                    <h4>ax³ + bx² + cx + d = 0 при a ≠ 0</h4>
-                    <p><strong></strong></p>
-                    <p><strong></strong></p>
-                </div>
-            </details>
-        </details> -->
-
-        <details>
+        <details open>
             <summary class="equation-choice">Биквадратное уравнение </summary>
 
             <details open>
@@ -170,9 +195,22 @@
                     <h4>ax⁴ + bx² + c = 0 при a ≠ 0</h4>
                     <p>Пусть t = x²</p>
                     <p>D = b² - 4ac</p>
-                    <p>t₁ = (-b+√D) / (2a); t₂ = (-b-√D) / (2a) </p>
-                    <p><strong>x₁ = √t₁; x₂ = -√t₁</strong></p>
-                    <p><strong>x₃ = √t₂; x₄ = -√t₂</strong></p>
+                    <p>
+                        t₁ = 
+                        <span class="fraction">
+                            <span class="numerator">-b + √D</span> 
+                            <span class="denominador">2a</span> 
+                        </span>
+                        ;
+                        t₂ = 
+                        <span class="fraction">
+                            <span class="numerator">-b - √D</span> 
+                            <span class="denominador">2a</span> 
+                        </span>
+                        ;
+                    </p>
+                    <p><strong>x₁ = √t₁; x₂ = -√t₁;</strong></p>
+                    <p><strong>x₃ = √t₂; x₄ = -√t₂;</strong></p>
                 </div>
             </details>
         </details>

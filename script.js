@@ -8,9 +8,13 @@ function clearInputLinear(){
 function clearOutputLinear(){
     document.getElementById("xLinear").textContent = "";
 
-    document.getElementById("solutionLinear1").textContent = ""
-    document.getElementById("solutionLinear2").textContent = ""
-    document.getElementById("solutionLinear3").textContent = ""
+    // document.getElementById("solver-solutionLinear1").textContent = ""
+    document.getElementById("solver-labelLinear1").textContent = ""
+    document.getElementById("solver-numeratorLinear1").textContent = ""
+    document.getElementById("solver-denominadorLinear1").textContent = ""
+
+    document.getElementById("solver-solutionLinear2").textContent = ""
+
 
     document.getElementById("errorLinear").textContent = "";
 }
@@ -26,16 +30,21 @@ function countLinear(){
     }
 
     if ( k === 0 && m === 0){
-        document.getElementById("solutionLinear1").textContent = "0x + 0 = 0"
-        document.getElementById("x").textContent = `All real numbers (0 = 0 - всегда правда); x ∊ ( -∞ , ∞ )`;
+        document.getElementById("solver-solutionLinear2").textContent = "0x + 0 = 0"
+        document.getElementById("xLinear").textContent = `0 = 0 - всегда правда => x ∊ ( -∞ , ∞ )`;
     } else if (k === 0 && m !== 0){
-        document.getElementById("solutionLinear1").textContent = `0x + ${m} = 0`
-        document.getElementById("x").textContent = `No solution (0x + ${m} = 0 - ложь)`;
+        document.getElementById("solver-solutionLinear2").textContent = `0x + ${m} = 0`
+        document.getElementById("xLinear").textContent = `${m} = 0 - это ложь => Нет решений `;
     } else {
         let x = -m / k;
-        document.getElementById("solutionLinear1").textContent = `x = -${m} / ${k}`
+
+        document.getElementById("solver-labelLinear1").textContent = `x = `
+        document.getElementById("solver-numeratorLinear1").textContent = `-${m}`
+        document.getElementById("solver-denominadorLinear1").textContent = `${k}`
+
         document.getElementById("xLinear").textContent = `x = ${x}`;
     }
+
 }
 
 function clearInputQuadratic(){
@@ -48,8 +57,15 @@ function clearInputQuadratic(){
 function clearOutputQuadratic(){
     document.getElementById("dQuadratic").textContent = "";
 
-    document.getElementById("solutionQuadratic1").textContent = "";
-    document.getElementById("solutionQuadratic2").textContent = "";
+    document.getElementById("solutionQuadratic1_label").textContent = "";
+    document.getElementById("solutionQuadratic2_label").textContent = "";
+
+    document.getElementById("solutionQuadratic1_1").textContent = "";
+    document.getElementById("solutionQuadratic1_2").textContent = "";
+
+    document.getElementById("solutionQuadratic2_1").textContent = "";
+    document.getElementById("solutionQuadratic2_2").textContent = "";
+
 
     document.getElementById("x1Quadratic").textContent = "";
     document.getElementById("x2Quadratic").textContent = "";
@@ -77,7 +93,7 @@ function countQuadratic() {
 
     // 3. Calculate discriminant
     let dQuadratic = b * b - 4 * a * c;
-    document.getElementById("dQuadratic").textContent = `D = ${b}² - 4*${a}*${c} = ${dQuadratic}`;
+    document.getElementById("dQuadratic").textContent = `D = ${b}² - 4 * (${a}) * (${c}) = ${dQuadratic}`;
 
     // 4. Solve based on D
     if (dQuadratic < 0) {
@@ -88,14 +104,20 @@ function countQuadratic() {
 
         document.getElementById("solutionQuadratic1").textContent = `x = -${b} / (2*${a})`;
 
-        document.getElementById("x1Quadratic").textContent = `x = ${x} (Двойной корень)`;
+        document.getElementById("x1Quadratic").textContent = `x = ${x} - Двойной корень`;
     }
     else if (dQuadratic > 0){
         let x1Quadratic = (-b + Math.sqrt(dQuadratic)) / (2 * a);
         let x2Quadratic = (-b - Math.sqrt(dQuadratic)) / (2 * a);
 
-        document.getElementById("solutionQuadratic1").textContent = `x₁ = (-${b} + √${dQuadratic}) / (2*${a})`;
-        document.getElementById("solutionQuadratic2").textContent = `x₂ = (-${b} - √${dQuadratic}) / (2*${a})`;
+        document.getElementById("solutionQuadratic1_label").textContent = `x₁ = `;
+        document.getElementById("solutionQuadratic1_1").textContent = `-(${b}) + √${dQuadratic}`;
+        document.getElementById("solutionQuadratic1_2").textContent = `2*${a}`;
+
+        document.getElementById("solutionQuadratic2_label").textContent = `x₂ = `;
+        document.getElementById("solutionQuadratic2_1").textContent = `-(${b}) - √${dQuadratic}`;
+        document.getElementById("solutionQuadratic2_2").textContent = `2*${a}`;
+
 
         document.getElementById("x1Quadratic").textContent = `x₁ = ${x1Quadratic}`;
         document.getElementById("x2Quadratic").textContent = `x₂ = ${x2Quadratic}`;
@@ -138,19 +160,26 @@ function newTaskLinear() {
     xTaskLinear = -mTaskLinear / kTaskLinear;
     xTaskLinear = Number(xTaskLinear.toFixed(2));
 
-    document.getElementById("taskLinear").textContent += " Ответ:  "  + xTaskLinear
+    // document.getElementById("taskLinear").textContent += " Ответ:  "  + xTaskLinear
 }
 function submitTaskLinear() {
+    document.getElementById("errorInputTaskLinear").textContent = ""
     input = document.querySelector(".taskInput #taskInputLinear");
-    userinput = document.getElementById("taskInputLinear").value;
+    userinput = parseFloat(input.value);
+
+    // for (symbol of userinput) {  
+    //     if (symbol === ",") {
+    //         document.getElementById("errorInputTaskLinear").textContent = "Используйте точку"
+    //     }
+    // }
     userinput = parseFloat(userinput)
 
     if (userinput !== xTaskLinear) {
     input.style.borderColor = "red";
     } 
     else {
-    input.style.borderColor = "green";
-    newTaskLinear()
+        input.style.borderColor = "green";
+        newTaskLinear()
     }
 }
 
@@ -222,11 +251,13 @@ function newTaskQuadratic() {
 
     document.getElementById("taskQuadratic1").textContent =
         numTaskQuadratic === 0
-            ? "Найти меньший корень. Ответ сократить до сотых.   " + x1TaskQuadratic
-            : "Найти больший корень. Ответ сократить до сотых.   " + x2TaskQuadratic;
-    document.getElementById("taskQuadratic2").textContent =
-        `${a}x² + ${b}x + ${c} = 0`;
-}
+            ? "Найти меньший корень. Ответ сократить до сотых."//   " + x1TaskQuadratic
+            : "Найти больший корень. Ответ сократить до сотых."//   " + x2TaskQuadratic;
+
+    document.getElementById("taskQuadratic2").textContent = `${a}x² + ${b}x + ${c} = 0`;
+    
+    console.log("New Quadratic Task!")
+    }
 
 function submitTaskQuadratic() {
     const input = document.getElementById("taskInputQuadratic");

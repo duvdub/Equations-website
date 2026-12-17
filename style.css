@@ -251,3 +251,20 @@ footer a:hover {
         width: 68px;
     }
 }
+
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.numerator {
+    border-bottom: 1px solid currentColor;
+    padding: 0 0.2em 0.15em;
+}
+
+.denominator {
+    padding: 0.15em 0.2em 0;
+}
