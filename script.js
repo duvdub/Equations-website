@@ -200,20 +200,6 @@ let aTaskQuadratic;
 let bTaskQuadratic;
 let cTaskQuadratic;
 let sqrtD;
-function abcTaskQuadratic(){
-    // a, b, c
-    // -10 to 10, Math.random() -> 0 to 1
-    aTaskQuadratic = Math.floor(Math.random() * 21 - 10);
-    if (aTaskQuadratic === 0) {
-        do {
-            aTaskQuadratic = Math.floor(Math.random() * 21 - 10);
-        } while (aTaskQuadratic !== 0)
-    }
-    bTaskQuadratic = Math.floor(Math.random() * 21 - 10);
-    cTaskQuadratic = Math.floor(Math.random() * 21 - 10);
-
-
-}
 
 let x1TaskQuadratic;
 let x2TaskQuadratic;
@@ -228,11 +214,11 @@ function newTaskQuadratic() {
 
     let a, b, c, d, sqrtD;
 
-    // Повторяем генерацию, пока не получим подходящее уравнение.
+    // Повторяю генерацию, пока не получу подходящее уравнение.
     do {
-        a = Math.floor(Math.random() * 21) - 10;
-        b = Math.floor(Math.random() * 21) - 10;
-        c = Math.floor(Math.random() * 21) - 10;
+        a = Math.floor(Math.random() * 201) - 100;
+        b = Math.floor(Math.random() * 201) - 100;
+        c = Math.floor(Math.random() * 201) - 100;
 
         d = b * b - 4 * a * c;
         sqrtD = Math.sqrt(d);
